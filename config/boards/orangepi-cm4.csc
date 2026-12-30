@@ -5,10 +5,14 @@ BOARDFAMILY="rk35xx"
 BOARD_MAINTAINER="ChanthMiao"
 INTRODUCED="2023"
 BOOTCONFIG="orangepi-cm4-rk3566_defconfig"
-KERNEL_TARGET="edge"
+KERNEL_TARGET="edge,vendor"
 KERNEL_TEST_TARGET="edge"
 BOOT_FDT_FILE="rockchip/rk3566-orangepi-cm4.dtb"
-SERIALCON="ttyS2:1500000"
+if [[ "${BRANCH}" == vendor* ]]; then
+	SERIALCON="ttyFIQ0:1500000"
+else
+	SERIALCON="ttyS2:1500000"
+fi
 BOOT_SCENARIO="binman"
 BOOTFS_TYPE="fat"
 BOOT_SUPPORT_SPI="yes"
@@ -24,6 +28,9 @@ function post_family_config__orangepi_cm4_use_mainline_uboot() {
 	declare -g BOOTBRANCH="tag:v2026.07"
 	declare -g BOOTPATCHDIR="v2026.07"
 	declare -g BOOTDELAY=1
+	if [[ "${BRANCH}" == vendor* ]]; then
+		declare -g BOOTENV_FILE="orangepi-cm4-vendor.txt"
+	fi
 
 	declare -g UBOOT_TARGET_MAP="BL31=${RKBIN_DIR}/${BL31_BLOB} ROCKCHIP_TPL=${RKBIN_DIR}/${DDR_BLOB};;u-boot-rockchip.bin u-boot-rockchip-spi.bin"
 	unset uboot_custom_postprocess
