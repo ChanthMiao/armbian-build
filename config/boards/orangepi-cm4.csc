@@ -10,6 +10,7 @@ KERNEL_TEST_TARGET="edge"
 BOOT_FDT_FILE="rockchip/rk3566-orangepi-cm4.dtb"
 if [[ "${BRANCH}" == vendor* ]]; then
 	SERIALCON="ttyFIQ0:1500000"
+	[[ "${RK356X_VENDOR_MULTIMEDIA:-yes}" == "yes" ]] && enable_extension "rk356x-vendor-multimedia"
 else
 	SERIALCON="ttyS2:1500000"
 fi
